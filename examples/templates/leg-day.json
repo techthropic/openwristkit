@@ -1,0 +1,15 @@
+{
+  "name": "Leg day",
+  "sport": "strength",
+  "blocks": [
+    {"steps": [
+      {"type": "warmup", "seconds": 300, "exercise": "Jumping jacks", "exercise_id": 15}
+    ]},
+    {"loops": 4, "steps": [
+      {"type": "training", "reps": 10, "exercise": "Goblet squat", "exercise_id": 1467, "weight": {"value": 16, "unit": "kg"}, "muscles": ["quads"]},
+      {"type": "rest", "seconds": 60},
+      {"type": "training", "reps": 12, "exercise": "Romanian deadlift", "exercise_id": 1346, "weight": {"value": 12.5, "unit": "kg"}, "note": "Slow on the way down"},
+      {"type": "recover", "seconds": 90}
+    ]}
+  ]
+}

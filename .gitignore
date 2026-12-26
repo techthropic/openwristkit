@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+# Yours: never in a repository
+config.toml
+auth-key
+*.env
+*-token
+zepp-log*
+*.log
+# Rebuilt by `owk export`
+examples/sample-workout/*/workout.json
+examples/sample-workout/*/route.gpx

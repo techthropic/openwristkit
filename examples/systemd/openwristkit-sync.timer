@@ -1,0 +1,9 @@
+[Unit]
+Description=Every 15 minutes, download new workouts if the watch is in range
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=15min
+
+[Install]
+WantedBy=timers.target

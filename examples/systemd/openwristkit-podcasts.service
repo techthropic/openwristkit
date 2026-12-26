@@ -1,0 +1,9 @@
+[Unit]
+Description=Upload new podcast episodes from Audiobookshelf to the watch
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/owk podcast bridge
+SuccessExitStatus=75
+TimeoutStartSec=4h
+Nice=10

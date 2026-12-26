@@ -1,0 +1,12 @@
+[Unit]
+Description=Download new workouts from the watch
+
+[Service]
+Type=oneshot
+# Passwords and keys of your on_workout command, as NAME=value. Optional
+EnvironmentFile=-%h/.config/openwristkit/hooks.env
+ExecStart=%h/.local/bin/owk sync
+# 75: the watch is away or busy. Normal, the timer tries again
+SuccessExitStatus=75
+TimeoutStartSec=15min
+Nice=10

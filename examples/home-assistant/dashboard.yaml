@@ -1,0 +1,161 @@
+# A view for the last workout. In a dashboard: Edit > three dots > Raw configuration editor, and add this under "views:".
+# Needs two cards from HACS: Mushroom and map-card (ha-map-card). The map also needs ROUTE=1 in publish.py.
+# What a workout does not have (distance or pace, in strength) hides by itself.
+- type: sections
+  path: watch
+  title: Watch
+  icon: mdi:watch-variant
+  max_columns: 2
+  sections:
+    - type: grid
+      cards:
+        - type: heading
+          heading: Last workout
+          icon: mdi:run
+        - type: custom:mushroom-template-card
+          entity: sensor.watch_last_workout
+          grid_options: {columns: full}
+          icon: >-
+            {% set a = states(entity) %}{{ 'mdi:run' if 'running' in a else 'mdi:walk' if 'walking' in a else 'mdi:bike' if 'cycling' in a
+            else 'mdi:dumbbell' if 'strength' in a or 'core' in a else 'mdi:watch-variant' }}
+          color: >-
+            {% set a = states(entity) %}{{ 'green' if 'running' in a else 'teal' if 'walking' in a else 'blue' if 'cycling' in a
+            else 'deep-orange' if 'strength' in a or 'core' in a else 'purple' }}
+          primary: "{{ states(entity) | capitalize if has_value(entity) else 'No workouts yet' }}"
+          secondary: >-
+            {% set t = states('sensor.watch_last_workout_start') | as_datetime %}{{ as_local(t).strftime('%A, %B %-d · %H:%M') if t else '' }}
+            {%- if has_value('sensor.watch_effort_1_10') %} · effort {{ states('sensor.watch_effort_1_10') }}/10{% endif %}
+          tap_action: {action: none}
+        - type: grid
+          columns: 3
+          square: false
+          grid_options: {columns: full}
+          cards:
+            - type: custom:mushroom-template-card
+              entity: sensor.watch_distance
+              vertical: true
+              icon: mdi:map-marker-distance
+              color: blue
+              primary: "{{ states(entity) }} km"
+              secondary: Distance
+              visibility: [{condition: state, entity: sensor.watch_distance, state_not: unknown}]
+            - type: custom:mushroom-template-card
+              entity: sensor.watch_duration
+              vertical: true
+              icon: mdi:timer-outline
+              color: teal
+              primary: "{% set s = (states(entity) | float(0) * 60) | round | int %}{{ '%d:%02d:%02d' | format(s // 3600, s % 3600 // 60, s % 60) if s >= 3600 else '%d:%02d' | format(s // 60, s % 60) }}"
+              secondary: Duration
+              visibility: [{condition: state, entity: sensor.watch_duration, state_not: unknown}]
+            - type: custom:mushroom-template-card
+              entity: sensor.watch_pace
+              vertical: true
+              icon: mdi:speedometer
+              color: indigo
+              primary: "{{ states(entity) }}"
+              secondary: Average pace
+              visibility: [{condition: state, entity: sensor.watch_pace, state_not: unknown}]
+            - type: custom:mushroom-template-card
+              entity: sensor.watch_average_heart_rate
+              vertical: true
+              icon: mdi:heart-pulse
+              color: red
+              primary: "{{ states(entity) }} bpm"
+              secondary: Average HR
+              visibility: [{condition: state, entity: sensor.watch_average_heart_rate, state_not: unknown}]
+            - type: custom:mushroom-template-card
+              entity: sensor.watch_maximum_heart_rate
+              vertical: true
+              icon: mdi:heart-flash
+              color: pink
+              primary: "{{ states(entity) }} bpm"
+              secondary: Maximum HR
+              visibility: [{condition: state, entity: sensor.watch_maximum_heart_rate, state_not: unknown}]
+            - type: custom:mushroom-template-card
+              entity: sensor.watch_calories
+              vertical: true
+              icon: mdi:fire
+              color: orange
+              primary: "{{ states(entity) }} kcal"
+              secondary: Calories
+              visibility: [{condition: state, entity: sensor.watch_calories, state_not: unknown}]
+            - type: custom:mushroom-template-card
+              entity: sensor.watch_steps
+              vertical: true
+              icon: mdi:shoe-print
+              color: green
+              primary: "{{ '{:,}'.format(states(entity) | int(0)) }}"
+              secondary: Steps
+              visibility: [{condition: state, entity: sensor.watch_steps, state_not: unknown}]
+            - type: custom:mushroom-template-card
+              entity: sensor.watch_elevation_gain
+              vertical: true
+              icon: mdi:elevation-rise
+              color: brown
+              primary: "{{ states(entity) }} m"
+              secondary: Climb
+              visibility: [{condition: state, entity: sensor.watch_elevation_gain, state_not: unknown}]
+            - type: custom:mushroom-template-card
+              entity: sensor.watch_aerobic_effect
+              vertical: true
+              icon: mdi:chart-bell-curve
+              color: light-blue
+              primary: "{{ states(entity) }}"
+              secondary: Aerobic effect
+              visibility: [{condition: state, entity: sensor.watch_aerobic_effect, state_not: unknown}]
+            - type: custom:mushroom-template-card
+              entity: sensor.watch_anaerobic_effect
+              vertical: true
+              icon: mdi:chart-bell-curve-cumulative
+              color: purple
+              primary: "{{ states(entity) }}"
+              secondary: Anaerobic effect
+              visibility: [{condition: state, entity: sensor.watch_anaerobic_effect, state_not: unknown}]
+            - type: custom:mushroom-template-card
+              entity: sensor.watch_training_load
+              vertical: true
+              icon: mdi:weight-lifter
+              color: amber
+              primary: "{{ states(entity) }}"
+              secondary: Training load
+              visibility: [{condition: state, entity: sensor.watch_training_load, state_not: unknown}]
+            - type: custom:mushroom-template-card
+              entity: sensor.watch_vo2max
+              vertical: true
+              icon: mdi:lungs
+              color: cyan
+              primary: "{{ states(entity) }}"
+              secondary: VO2max
+              visibility: [{condition: state, entity: sensor.watch_vo2max, state_not: unknown}]
+        - type: markdown
+          title: Time in heart rate zones
+          grid_options: {columns: full}
+          visibility: [{condition: state, entity: sensor.watch_heart_rate_zones, state_not: unknown}]
+          content: |-
+            {% set s = state_attr('sensor.watch_heart_rate_zones', 'seconds') or [] %}{% set b = state_attr('sensor.watch_heart_rate_zones', 'from_bpm') or [] %}
+            | Zone | From | Time | |
+            |:--|--:|--:|:--|
+            {% for x in s %}| {{ ['⚪', '🔵', '🟢', '🟠', '🔴'][loop.index0] }} {{ loop.index }} | {{ b[loop.index0] }} | {{ '%d:%02d' | format(x // 60, x % 60) }} | {{ '█' * ((x / ([s | sum, 1] | max) * 14) | round | int) }} |
+            {% endfor %}
+    - type: grid
+      cards:
+        # Green is fast and red is slow, compared with the rest of the same route
+        - type: custom:map-card
+          grid_options: {columns: full, rows: 6}
+          zoom: 15
+          entities:
+            - entity: sensor.watch_last_route
+              geojson: {attribute: route, weight: 5, hide_marker: true}
+          visibility:
+            - {condition: state, entity: sensor.watch_last_route, state_not: unknown}
+            - {condition: state, entity: sensor.watch_last_route, state_not: unavailable}
+        - type: markdown
+          title: Laps
+          grid_options: {columns: full}
+          visibility: [{condition: numeric_state, entity: sensor.watch_laps, above: 0}]
+          content: |-
+            {% set r = state_attr('sensor.watch_laps', 'rows') or [] %}{% set d = r | selectattr('km') | list | count > 0 %}
+            | # | {{ 'km | Pace' if d else 'Part' }} | Time | HR |
+            |--:|{{ '--:|--:' if d else ':--' }}|--:|--:|
+            {% for x in r %}| {{ x.n }} | {{ (x.km or '') ~ ' | ' ~ (x.pace or '') if d else x.what }} | {{ x.time }} | {{ x.hr or '' }} |
+            {% endfor %}

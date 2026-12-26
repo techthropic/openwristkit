@@ -1,0 +1,36 @@
+# A small dashboard section for the last workout: the map and one card. Paste it in a view with "Edit in YAML".
+# The map needs ROUTE=1 in publish.py and the card "map-card" (ha-map-card) from HACS.
+type: grid
+cards:
+  - type: custom:map-card
+    title: Last route
+    card_size: 6
+    zoom: 15
+    entities:
+      - entity: sensor.watch_last_route
+        geojson:
+          attribute: route
+          color: "#e8590c"
+          weight: 5
+          hide_marker: true
+  - type: glance
+    title: Last workout
+    columns: 4
+    show_name: true
+    entities:
+      - entity: sensor.watch_last_workout
+        name: Activity
+      - entity: sensor.watch_distance
+        name: Distance
+      - entity: sensor.watch_duration
+        name: Time
+      - entity: sensor.watch_pace
+        name: Pace
+      - entity: sensor.watch_average_heart_rate
+        name: Avg HR
+      - entity: sensor.watch_maximum_heart_rate
+        name: Max HR
+      - entity: sensor.watch_elevation_gain
+        name: Climb
+      - entity: sensor.watch_training_load
+        name: Load

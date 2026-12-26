@@ -1,0 +1,13 @@
+{
+  "name": "Push-ups by heart rate",
+  "sport": "strength",
+  "blocks": [
+    {"steps": [
+      {"type": "warmup", "seconds": 180, "exercise": "Jumping jacks", "exercise_id": 15, "alert": {"type": "hr", "min": 110, "max": 130}}
+    ]},
+    {"loops": 5, "steps": [
+      {"type": "training", "reps": 12, "exercise": "Push-up", "exercise_id": 62, "muscles": ["chest"], "secondary_muscles": ["triceps", "shoulders"]},
+      {"type": "recover", "hr_below": 115, "note": "Starts again when your heart slows down"}
+    ]}
+  ]
+}

@@ -1,0 +1,26 @@
+# Copy to ~/.config/openwristkit/config.toml. Relative paths start at the folder of this file.
+
+[watch]
+mac = "AA:BB:CC:DD:EE:FF"   # Zepp > Profile > your watch, or `bluetoothctl scan le`
+key_file = "auth-key"       # `owk get-key` writes it. Treat it like a password
+# adapter = "hci0"
+# zepp_user_id = ""         # Zepp > Profile. Only for `get-key` and for uploading templates
+
+[data]
+dir = "~/.local/share/openwristkit"   # health data and places: keep it private, and back it up
+
+[sync]
+first_days = 30             # how far back the first sync looks
+# Runs once per new workout, with its folder added at the end. See examples/. Here, python3 is the one openwristkit uses
+# on_workout = ["python3", "/path/to/examples/home-assistant/publish.py"]
+
+# [audiobookshelf]          # only for `owk podcast bridge` and `owk podcast tidy`
+# url = "http://localhost:13378"
+# token_file = "audiobookshelf-token"
+# library = ""              # name or id; empty = every podcast library
+# podcasts = []             # ids; empty = all
+# per_podcast = 2           # newest unfinished episodes of each one
+# listener = ""             # whose progress counts; empty = the owner of the token
+# max_per_run = 12
+# kbps = 24
+# min_free_mb = 500         # stop before the watch gets this full

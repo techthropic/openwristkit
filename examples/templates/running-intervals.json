@@ -1,0 +1,12 @@
+{
+  "name": "4 x 800 m",
+  "sport": "running",
+  "blocks": [
+    {"steps": [{"type": "warmup", "seconds": 600, "alert": {"type": "hr", "min": 110, "max": 130}}]},
+    {"loops": 4, "steps": [
+      {"type": "training", "meters": 800, "alert": {"type": "pace", "min": 285, "max": 300}},
+      {"type": "recover", "hr_below": 130}
+    ]},
+    {"steps": [{"type": "cooldown", "button": true}]}
+  ]
+}

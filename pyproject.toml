@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openwristkit"
+dynamic = ["version"]
+description = "Talk to a Zepp OS watch (Amazfit) from Linux, without the phone app"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Techthropic" }]
+dependencies = ["bleak>=3.0,<4", "cryptography>=42"]
+
+[project.optional-dependencies]
+png = ["Pillow"]
+mqtt = ["paho-mqtt>=2"]
+
+[project.scripts]
+owk = "openwristkit.cli:main"
+
+[project.urls]
+Source = "https://github.com/techthropic/openwristkit"
+
+[tool.setuptools]
+packages = ["openwristkit"]
+
+[tool.setuptools.dynamic]
+version = { attr = "openwristkit.__version__" }
+
+[tool.ruff]
+line-length = 140
+lint.select = ["E", "F", "B", "I"]

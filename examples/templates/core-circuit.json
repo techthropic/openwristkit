@@ -1,0 +1,17 @@
+{
+  "name": "Core circuit",
+  "sport": "strength",
+  "blocks": [
+    {"steps": [
+      {"type": "warmup", "seconds": 120, "exercise": "High knees", "exercise_id": 1623}
+    ]},
+    {"loops": 3, "steps": [
+      {"type": "training", "seconds": 40, "exercise": "Bicycle crunch", "exercise_id": 1020},
+      {"type": "rest", "seconds": 15},
+      {"type": "training", "seconds": 40, "exercise": "Leg raise", "exercise_id": 1041},
+      {"type": "rest", "seconds": 15},
+      {"type": "training", "seconds": 40, "exercise": "Mountain climbers", "exercise_id": 10019},
+      {"type": "recover", "seconds": 60}
+    ]}
+  ]
+}

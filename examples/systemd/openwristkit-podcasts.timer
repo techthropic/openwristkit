@@ -1,0 +1,10 @@
+# At night, with the watch charging near the computer: a weak link makes uploads very slow
+[Unit]
+Description=Upload podcast episodes to the watch at night
+
+[Timer]
+OnCalendar=*-*-* 03:00
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

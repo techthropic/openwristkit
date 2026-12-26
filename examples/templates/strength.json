@@ -1,0 +1,14 @@
+{
+  "name": "Pull day",
+  "sport": "strength",
+  "blocks": [
+    {"steps": [{"type": "warmup", "seconds": 180, "exercise": "Jumping Jacks", "exercise_id": 15}]},
+    {"loops": 3, "steps": [
+      {"type": "training", "reps": 6, "exercise": "Pull Up", "exercise_id": 64, "muscles": ["lats"], "secondary_muscles": ["biceps", "traps"]},
+      {"type": "recover", "seconds": 90},
+      {"type": "training", "reps": 10, "exercise": "One-arm row", "weight": {"value": 12.5, "unit": "kg"}, "muscles": ["lats"], "note": "Each side"},
+      {"type": "recover", "seconds": 60}
+    ]},
+    {"steps": [{"type": "cooldown", "button": true}]}
+  ]
+}
